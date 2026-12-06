@@ -66,9 +66,32 @@ an empty list — that is how no-breakout weeks are handled.
 
 ## Validation
 
-Tuned and checked on the kit's 13 public examples (ex1 + 12 practice
-snapshots) with the kit's checker; see the build notes in the commit history
-for per-case scores.
+Tuned on the kit's 12 practice snapshots (1200-combination random search plus
+coordinate refinement; the chosen point sits on a broad plateau, not a
+knife-edge). Verified with the kit's own checker — all 13 public examples
+pass (ex1 needs 1.0, the rest 0.4):
+
+| case | score | case | score | case | score |
+| ---- | ----- | ---- | ----- | ---- | ----- |
+| ex1  | 1.000 | p05  | 0.494 | p09  | 0.669 |
+| p01  | 0.613 | p06  | 0.586 | p10  | 1.000 |
+| p02  | 1.000 | p07  | 0.697 | p11  | 1.000 |
+| p03  | 0.765 | p08  | 0.763 | p12  | 1.000 |
+| p04  | 0.509 |      |       |      |       |
+
+Mean 0.777, 13/13 pass. The three no-breakout weeks (p10–p12) correctly
+produce empty lists; the loudest game in each stays just under the 110,000
+bar (96k–104k predicted).
+
+Final constants: growth window `D = 15` days, horizon scale 1.15, drift
+shift 1.0, launch horizon 55 days, launch drift exponent 2, launch level cap
+700, favorites weight 1.0, session weight 2.0, launch trend exponent 0.8,
+pick bar 110,000.
+
+Timing: about 0.3 s of CPU per case including Node startup (measured on a
+heavily loaded machine, where wall time is dominated by CPU contention, not
+by this program), far inside the 2-second cap. Output is byte-identical
+across runs (deterministic sort with id tie-break, no randomness, no clock).
 
 ## License
 
