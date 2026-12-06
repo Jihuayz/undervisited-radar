@@ -156,8 +156,11 @@ function horizon(g: number): number {
 function predictTotal(g: Game, drift: number): number {
   const d = g.daily_visits;
   const nonzeroCount = d.filter((v) => v > 0).length;
-  const favShare = g.favorites / Math.max(g.visits, 1);
-  const session = g.avg_session_min;
+  // A missing or non-numeric field scores as zero staying power rather than
+  // poisoning the prediction with NaN (the caller drops non-finite preds).
+  const favShare =
+    typeof g.favorites === "number" ? g.favorites / Math.max(g.visits, 1) : 0;
+  const session = typeof g.avg_session_min === "number" ? g.avg_session_min : 0;
 
   if (nonzeroCount <= 4) {
     // New launch: no trend to fit. Level is the recent daily mean capped
